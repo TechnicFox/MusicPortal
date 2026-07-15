@@ -1,0 +1,42 @@
+@model IEnumerable<MusicPortal.Models.User>
+
+@{
+    ViewData["Title"] = "Manage Permissions";
+}
+
+<h1>Manage User Permissions</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Current Permissions</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Username)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>
+                    @if (item.UserPermissions != null && item.UserPermissions.Count > 0)
+                    {
+                        @string.Join(", ", item.UserPermissions.Select(up => up.Permission!.Name))
+                    }
+                    else
+                    {
+                        <span class="text-muted">None</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="EditUserPermissions" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit Permissions</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Admin Panel</a>

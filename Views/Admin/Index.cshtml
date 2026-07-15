@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<h1>Admin Panel</h1>
+
+<div class="list-group">
+    <a asp-action="Users" class="list-group-item list-group-item-action">Manage Users</a>
+    <a asp-action="Genres" class="list-group-item list-group-item-action">Manage Genres</a>
+    <a asp-action="RegistrationRequests" class="list-group-item list-group-item-action">Registration Requests</a>
+    @if (Context.Session.GetUserPermissions().Contains("SuperAdmin"))
+    {
+        <a asp-action="ManagePermissions" class="list-group-item list-group-item-action list-group-item-warning">Manage User Permissions</a>
+    }
+</div>
